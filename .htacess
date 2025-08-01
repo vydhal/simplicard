@@ -1,0 +1,51 @@
+RewriteEngine On
+
+# Habilita o followSymLinks e permite .htaccess
+Options +FollowSymLinks -MultiViews
+
+# Garante que o mod_rewrite está carregado
+<IfModule mod_rewrite.c>
+
+    # Define a pasta base para o subdomínio
+    RewriteBase /
+
+    # Força HTTPS
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^.*$ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
+
+    # Não aplica regras para arquivos e diretórios existentes
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Redireciona a raiz do subdomínio para public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Redireciona /inicio para public/index.php
+    RewriteRule ^inicio/?$ public/index.php [L]
+
+    # Redireciona /admin para admin/index.php
+    RewriteRule ^admin/?$ admin/index.php [L]
+
+    # Trata arquivos estáticos na pasta public
+    RewriteRule ^public/(css|js|uploads)/(.*)$ public/$1/$2 [L]
+
+    # Redireciona outras URLs mantendo o caminho
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L]
+
+</IfModule>
+
+# Previne acesso direto aos diretórios
+Options -Indexes
+
+# Protege arquivos sensíveis
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "^(composer\.json|composer\.lock|package\.json|package-lock\.json|README\.md)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

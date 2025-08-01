@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de Visita Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 120px;
+            position: relative;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            object-fit: cover;
+            background-color: white;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+            margin: 0 5px;
+        }
+        
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+        
+        .facebook {
+            background: #3b5998;
+        }
+        
+        .whatsapp {
+            background: #25d366;
+        }
+        
+        .action-btn {
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .service-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            min-width: 250px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .service-img {
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding: 15px 0;
+        }
+        
+        .carousel::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .carousel::-webkit-scrollbar-thumb {
+            background-color: #764ba2;
+            border-radius: 10px;
+        }
+        
+        .carousel::-webkit-scrollbar-track {
+            background-color: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        
+        .time-slot {
+            transition: all 0.2s;
+        }
+        
+        .time-slot:hover {
+            background-color: #764ba2;
+            color: white;
+        }
+        
+        .time-slot.selected {
+            background-color: #764ba2;
+            color: white;
+        }
+    </style>
+</head>
+<body class="py-8 px-4">
+    <div class="card">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='50' fill='%23e2e8f0'/%3E%3Cpath d='M60 70c12.15 0 22-9.85 22-22s-9.85-22-22-22-22 9.85-22 22 9.85 22 22 22zm0 11c-14.67 0-44 7.33-44 22v7h88v-7c0-14.67-29.33-22-44-22z' fill='%23a0aec0'/%3E%3C/svg%3E" alt="Foto de Perfil" class="profile-img">
+        </div>
+        
+        <!-- Profile Info -->
+        <div class="pt-16 pb-6 px-6 text-center">
+            <h1 class="text-2xl font-bold text-gray-800">Nome Profissional</h1>
+            <p class="text-gray-600">Especialista em Serviços</p>
+            
+            <!-- Social Media -->
+            <div class="social-icons mt-4">
+                <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="px-6 pb-6 grid grid-cols-2 gap-3">
+            <button onclick="openModal('locationModal')" class="action-btn bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center">
+                <i class="fas fa-map-marker-alt mr-2"></i> Localização
+            </button>
+            <button onclick="openModal('reviewModal')" class="action-btn bg-gradient-to-r from-yellow-400 to-orange-500 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center">
+                <i class="fas fa-star mr-2"></i> Avaliações
+            </button>
+        </div>
+        
+        <!-- Services Section -->
+        <div class="px-6 pb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Nossos Serviços</h2>
+            <div class="carousel">
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%23f3f4f6'/%3E%3Cpath d='M109.5 75 A25 25 0 1 0 140.5 75 A25 25 0 1 0 109.5 75 Z' fill='%23d1d5db'/%3E%3Cpath d='M80 130 L170 130 L160 85 L90 85 Z' fill='%23d1d5db'/%3E%3C/svg%3E" alt="Serviço 1" class="service-img w-full">
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800">Serviço 1</h3>
+                        <p class="text-gray-600 text-sm mt-1">Descrição breve do serviço oferecido. Clique para saber mais.</p>
+                        <button onclick="showServiceDetails(1)" class="mt-3 text-sm text-indigo-600 font-medium">Saiba mais</button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%23f3f4f6'/%3E%3Ccircle cx='125' cy='65' r='30' fill='%23d1d5db'/%3E%3Crect x='85' y='100' width='80' height='30' fill='%23d1d5db'/%3E%3C/svg%3E" alt="Serviço 2" class="service-img w-full">
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800">Serviço 2</h3>
+                        <p class="text-gray-600 text-sm mt-1">Descrição breve do serviço oferecido. Clique para saber mais.</p>
+                        <button onclick="showServiceDetails(2)" class="mt-3 text-sm text-indigo-600 font-medium">Saiba mais</button>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%23f3f4f6'/%3E%3Cpolygon points='125,30 160,100 90,100' fill='%23d1d5db'/%3E%3Crect x='90' y='105' width='70' height='20' fill='%23d1d5db'/%3E%3C/svg%3E" alt="Serviço 3" class="service-img w-full">
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800">Serviço 3</h3>
+                        <p class="text-gray-600 text-sm mt-1">Descrição breve do serviço oferecido. Clique para saber mais.</p>
+                        <button onclick="showServiceDetails(3)" class="mt-3 text-sm text-indigo-600 font-medium">Saiba mais</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Schedule Section -->
+        <div class="px-6 pb-6">
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-2">Horários de Atendimento</h2>
+                <div class="text-gray-600 text-sm">
+                    <p>Segunda a Sexta: 9h às 18h</p>
+                    <p>Sábado: 9h às 13h</p>
+                    <p>Domingo: Fechado</p>
+                </div>
+                <button onclick="openModal('scheduleModal')" class="mt-4 w-full bg-gradient-to-r from-green-500 to-teal-500 text-white py-2 px-4 rounded-lg font-medium">
+                    Agendar Horário
+                </button>
+            </div>
+        </div>
+        
+        <!-- Contact Actions -->
+        <div class="px-6 pb-6 grid grid-cols-2 gap-3">
+            <button onclick="saveContact()" class="action-btn bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center">
+                <i class="fas fa-address-card mr-2"></i> Salvar Contato
+            </button>
+            <button onclick="openModal('contactModal')" class="action-btn bg-gradient-to-r from-pink-500 to-rose-500 text-white py-3 px-4 rounded-lg font-medium flex items-center justify-center">
+                <i class="fas fa-envelope mr-2"></i> Contato
+            </button>
+        </div>
+        
+        <!-- Admin Login Button -->
+        <div class="px-6 pb-6 text-center">
+            <button onclick="openModal('loginModal')" class="text-gray-500 text-sm">
+                <i class="fas fa-cog mr-1"></i> Área Administrativa
+            </button>
+        </div>
+    </div>
+    
+    <!-- Location Modal -->
+    <div id="locationModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Nossa Localização</h3>
+                <button onclick="closeModal('locationModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+                <div class="text-center">
+                    <i class="fas fa-map-marker-alt text-4xl text-gray-500 mb-2"></i>
+                    <p class="text-gray-600">Mapa seria exibido aqui</p>
+                </div>
+            </div>
+            <div class="mt-4">
+                <p class="text-gray-700"><strong>Endereço:</strong> Rua Exemplo, 123 - Bairro, Cidade - UF</p>
+                <p class="text-gray-700 mt-2"><strong>Referência:</strong> Próximo ao Shopping</p>
+                <a href="https://maps.google.com" target="_blank" class="mt-4 block w-full bg-blue-600 text-white py-2 px-4 rounded-lg font-medium text-center">
+                    Abrir no Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Avaliações</h3>
+                <button onclick="closeModal('reviewModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <div class="flex items-center mb-2">
+                    <div class="text-yellow-400 text-xl mr-2">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="text-gray-700 font-bold">4.5/5</span>
+                </div>
+                <p class="text-gray-600">Baseado em 48 avaliações</p>
+            </div>
+            <div class="space-y-4">
+                <div class="border-b pb-4">
+                    <div class="flex items-center mb-1">
+                        <span class="font-medium text-gray-800">Maria S.</span>
+                        <div class="text-yellow-400 text-sm ml-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Excelente atendimento! Profissional muito competente e atencioso. Recomendo a todos.</p>
+                </div>
+                <div class="border-b pb-4">
+                    <div class="flex items-center mb-1">
+                        <span class="font-medium text-gray-800">João P.</span>
+                        <div class="text-yellow-400 text-sm ml-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Muito bom! Serviço de qualidade e preço justo.</p>
+                </div>
+                <div>
+                    <div class="flex items-center mb-1">
+                        <span class="font-medium text-gray-800">Ana C.</span>
+                        <div class="text-yellow-400 text-sm ml-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">Adorei o resultado! Profissional muito dedicado e ambiente agradável.</p>
+                </div>
+            </div>
+            <a href="https://g.page/review" target="_blank" class="mt-6 block w-full bg-yellow-500 text-white py-2 px-4 rounded-lg font-medium text-center">
+                Deixar uma avaliação no Google
+            </a>
+        </div>
+    </div>
+    
+    <!-- Schedule Modal -->
+    <div id="scheduleModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Agendar Horário</h3>
+                <button onclick="closeModal('scheduleModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Selecione uma data:</label>
+                <input type="date" id="appointmentDate" class="w-full border border-gray-300 rounded-lg p-2" min="">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Horários disponíveis:</label>
+                <div class="grid grid-cols-3 gap-2" id="timeSlots">
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">09:00</button>
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">10:00</button>
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">11:00</button>
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">14:00</button>
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">15:00</button>
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">16:00</button>
+                    <button class="time-slot p-2 border border-gray-300 rounded-lg text-center">17:00</button>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Serviço:</label>
+                <select class="w-full border border-gray-300 rounded-lg p-2">
+                    <option>Selecione um serviço</option>
+                    <option>Serviço 1</option>
+                    <option>Serviço 2</option>
+                    <option>Serviço 3</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Seu nome:</label>
+                <input type="text" class="w-full border border-gray-300 rounded-lg p-2" placeholder="Digite seu nome">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Seu telefone:</label>
+                <input type="tel" class="w-full border border-gray-300 rounded-lg p-2" placeholder="(00) 00000-0000">
+            </div>
+            <button id="confirmSchedule" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg font-medium">
+                Confirmar Agendamento
+            </button>
+        </div>
+    </div>
+    
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Entre em Contato</h3>
+                <button onclick="closeModal('contactModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="contactForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Nome:</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-lg p-2" placeholder="Digite seu nome" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">CPF:</label>
+                    <input type="text" class="w-full border border-gray-300 rounded-lg p-2" placeholder="000.000.000-00" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Telefone:</label>
+                    <input type="tel" class="w-full border border-gray-300 rounded-lg p-2" placeholder="(00) 00000-0000" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Mensagem:</label>
+                    <textarea class="w-full border border-gray-300 rounded-lg p-2 h-32" placeholder="Digite sua mensagem" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-pink-600 text-white py-2 px-4 rounded-lg font-medium">
+                    Enviar Mensagem
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Service Details Modal -->
+    <div id="serviceDetailsModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800" id="serviceTitle">Detalhes do Serviço</h3>
+                <button onclick="closeModal('serviceDetailsModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <img id="serviceImage" src="" alt="Imagem do Serviço" class="w-full h-48 object-cover rounded-lg mb-4">
+            <p id="serviceDescription" class="text-gray-700 mb-4"></p>
+            <div class="mb-4">
+                <p class="text-gray-800"><strong>Duração:</strong> <span id="serviceDuration"></span></p>
+                <p class="text-gray-800"><strong>Preço:</strong> <span id="servicePrice"></span></p>
+            </div>
+            <button onclick="openModal('scheduleModal'); closeModal('serviceDetailsModal')" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg font-medium">
+                Agendar este Serviço
+            </button>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Área Administrativa</h3>
+                <button onclick="closeModal('loginModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Usuário:</label>
+                    <input type="text" id="username" class="w-full border border-gray-300 rounded-lg p-2" placeholder="Digite seu usuário" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Senha:</label>
+                    <input type="password" id="password" class="w-full border border-gray-300 rounded-lg p-2" placeholder="Digite sua senha" required>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium">
+                    Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Admin Panel Modal -->
+    <div id="adminPanelModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg w-full max-w-4xl p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Painel Administrativo</h3>
+                <button onclick="closeModal('adminPanelModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">Informações Pessoais</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-1">Nome:</label>
+                        <input type="text" value="Nome Profissional" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Profissão:</label>
+                        <input type="text" value="Especialista em Serviços" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Foto de Perfil:</label>
+                        <input type="file" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">Redes Sociais</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-1">Instagram:</label>
+                        <input type="url" placeholder="https://instagram.com/seu_perfil" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Facebook:</label>
+                        <input type="url" placeholder="https://facebook.com/seu_perfil" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">WhatsApp:</label>
+                        <input type="tel" placeholder="(00) 00000-0000" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">Links</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-1">Link de Avaliações:</label>
+                        <input type="url" placeholder="https://g.page/review" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Link de Localização:</label>
+                        <input type="url" placeholder="https://maps.google.com" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">Serviços</h4>
+                <div class="space-y-4">
+                    <div class="border p-4 rounded-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-1">Nome do Serviço:</label>
+                                <input type="text" value="Serviço 1" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Preço:</label>
+                                <input type="text" value="R$ 100,00" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Duração:</label>
+                                <input type="text" value="1 hora" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Imagem:</label>
+                                <input type="file" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-1">Descrição:</label>
+                                <textarea class="w-full border border-gray-300 rounded-lg p-2 h-20">Descrição detalhada do serviço 1.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border p-4 rounded-lg">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-1">Nome do Serviço:</label>
+                                <input type="text" value="Serviço 2" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Preço:</label>
+                                <input type="text" value="R$ 150,00" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Duração:</label>
+                                <input type="text" value="2 horas" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Imagem:</label>
+                                <input type="file" class="w-full border border-gray-300 rounded-lg p-2">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-700 mb-1">Descrição:</label>
+                                <textarea class="w-full border border-gray-300 rounded-lg p-2 h-20">Descrição detalhada do serviço 2.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-indigo-600 text-white py-2 px-4 rounded-lg font-medium">
+                        <i class="fas fa-plus mr-2"></i> Adicionar Novo Serviço
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">Horários de Atendimento</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-1">Segunda a Sexta:</label>
+                        <input type="text" value="9h às 18h" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Sábado:</label>
+                        <input type="text" value="9h às 13h" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Domingo:</label>
+                        <input type="text" value="Fechado" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mb-6">
+                <h4 class="text-lg font-semibold text-gray-800 mb-2">Informações de Contato</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-1">Telefone:</label>
+                        <input type="tel" value="(00) 00000-0000" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Email:</label>
+                        <input type="email" value="contato@exemplo.com" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-1">Endereço:</label>
+                        <input type="text" value="Rua Exemplo, 123 - Bairro, Cidade - UF" class="w-full border border-gray-300 rounded-lg p-2">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeModal('adminPanelModal')" class="bg-gray-300 text-gray-800 py-2 px-4 rounded-lg font-medium">
+                    Cancelar
+                </button>
+                <button id="saveAdminChanges" class="bg-green-600 text-white py-2 px-4 rounded-lg font-medium">
+                    Salvar Alterações
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="modal fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6 text-center">
+            <div class="text-green-500 text-5xl mb-4">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2" id="successTitle">Sucesso!</h3>
+            <p class="text-gray-700 mb-4" id="successMessage">Operação realizada com sucesso.</p>
+            <button onclick="closeModal('successModal')" class="bg-green-600 text-white py-2 px-4 rounded-lg font-medium">
+                OK
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Set minimum date for appointment to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+            document.getElementById('appointmentDate').value = today;
+        });
+        
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+        
+        // Time slot selection
+        const timeSlots = document.querySelectorAll('.time-slot');
+        timeSlots.forEach(slot => {
+            slot.addEventListener('click', function() {
+                timeSlots.forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+        
+        // Service details
+        const serviceDetails = [
+            {
+                id: 1,
+                title: "Serviço 1",
+                description: "Este é o serviço 1. Oferecemos um atendimento personalizado e de alta qualidade. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Sed euismod, nisl eget ultricies ultricies, nunc nisl ultricies nunc.",
+                duration: "1 hora",
+                price: "R$ 100,00",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%23f3f4f6'/%3E%3Cpath d='M109.5 75 A25 25 0 1 0 140.5 75 A25 25 0 1 0 109.5 75 Z' fill='%23d1d5db'/%3E%3Cpath d='M80 130 L170 130 L160 85 L90 85 Z' fill='%23d1d5db'/%3E%3C/svg%3E"
+            },
+            {
+                id: 2,
+                title: "Serviço 2",
+                description: "Este é o serviço 2. Oferecemos um atendimento personalizado e de alta qualidade. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Sed euismod, nisl eget ultricies ultricies, nunc nisl ultricies nunc.",
+                duration: "2 horas",
+                price: "R$ 150,00",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%23f3f4f6'/%3E%3Ccircle cx='125' cy='65' r='30' fill='%23d1d5db'/%3E%3Crect x='85' y='100' width='80' height='30' fill='%23d1d5db'/%3E%3C/svg%3E"
+            },
+            {
+                id: 3,
+                title: "Serviço 3",
+                description: "Este é o serviço 3. Oferecemos um atendimento personalizado e de alta qualidade. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Sed euismod, nisl eget ultricies ultricies, nunc nisl ultricies nunc.",
+                duration: "3 horas",
+                price: "R$ 200,00",
+                image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Crect width='250' height='150' fill='%23f3f4f6'/%3E%3Cpolygon points='125,30 160,100 90,100' fill='%23d1d5db'/%3E%3Crect x='90' y='105' width='70' height='20' fill='%23d1d5db'/%3E%3C/svg%3E"
+            }
+        ];
+        
+        function showServiceDetails(serviceId) {
+            const service = serviceDetails.find(s => s.id === serviceId);
+            if (service) {
+                document.getElementById('serviceTitle').textContent = service.title;
+                document.getElementById('serviceDescription').textContent = service.description;
+                document.getElementById('serviceDuration').textContent = service.duration;
+                document.getElementById('servicePrice').textContent = service.price;
+                document.getElementById('serviceImage').src = service.image;
+                openModal('serviceDetailsModal');
+            }
+        }
+        
+        // Save contact as VCF
+        function saveContact() {
+            const vcfContent = 
+                'BEGIN:VCARD\n' +
+                'VERSION:3.0\n' +
+                'FN:Nome Profissional\n' +
+                'TITLE:Especialista em Serviços\n' +
+                'TEL;TYPE=CELL:(00) 00000-0000\n' +
+                'EMAIL:contato@exemplo.com\n' +
+                'ADR:;;Rua Exemplo, 123;Cidade;UF;;Brasil\n' +
+                'END:VCARD';
+            
+            const blob = new Blob([vcfContent], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'contato.vcf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            document.getElementById('successTitle').textContent = 'Contato Salvo!';
+            document.getElementById('successMessage').textContent = 'O contato foi salvo em seu dispositivo.';
+            openModal('successModal');
+        }
+        
+        // Form submissions
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successTitle').textContent = 'Mensagem Enviada!';
+            document.getElementById('successMessage').textContent = 'Sua mensagem foi enviada com sucesso. Entraremos em contato em breve.';
+            closeModal('contactModal');
+            openModal('successModal');
+        });
+        
+        document.getElementById('confirmSchedule').addEventListener('click', function() {
+            const selectedSlot = document.querySelector('.time-slot.selected');
+            if (!selectedSlot) {
+                alert('Por favor, selecione um horário.');
+                return;
+            }
+            
+            document.getElementById('successTitle').textContent = 'Agendamento Confirmado!';
+            document.getElementById('successMessage').textContent = 'Seu agendamento foi confirmado com sucesso. Aguardamos você!';
+            closeModal('scheduleModal');
+            openModal('successModal');
+        });
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === 'admin') {
+                closeModal('loginModal');
+                openModal('adminPanelModal');
+            } else {
+                alert('Usuário ou senha incorretos.');
+            }
+        });
+        
+        document.getElementById('saveAdminChanges').addEventListener('click', function() {
+            document.getElementById('successTitle').textContent = 'Alterações Salvas!';
+            document.getElementById('successMessage').textContent = 'Suas alterações foram salvas com sucesso.';
+            closeModal('adminPanelModal');
+            openModal('successModal');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96650004d2a1d154',t:'MTc1MzcxMjI0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
